@@ -36,6 +36,7 @@ required_skills:
   - pipelines/documentary-montage/asset-director
   - pipelines/documentary-montage/edit-director
   - pipelines/documentary-montage/compose-director
+  - pipelines/documentary-montage/publish-director
   - meta/reviewer
   - meta/checkpoint-protocol
 
@@ -176,3 +177,31 @@ stages:
       - render_report.end_tag_rendered = true (or explicit opt-out)
       - render_report.end_tag_mode = "overlay" or "concat"
       - render_report.music_mixed = true (or explicit opt-out)
+
+  - name: publish
+    skill: pipelines/documentary-montage/publish-director
+    required_artifacts_in:
+      - render_report
+      - final_review
+    optional_artifacts_in:
+      - proposal_packet
+      - brief
+    produces:
+      - publish_log
+    tools_available:
+      - export_bundle
+      - youtube_uploader
+      - vimeo_uploader
+    checkpoint_required: true
+    human_approval_default: true
+    review_focus:
+      - Documentary identity present (logline, synopsis, subjects)
+      - Tags cover topic, subgenre, and era of footage
+      - Chapter markers cover full runtime
+      - Export package structured correctly (video + metadata + thumbnail concept)
+      - Visibility set to private or unlisted for initial upload
+      - Distribution note (social-first / festival-first / archival) is consistent with brief
+    success_criteria:
+      - Schema-valid publish_log artifact
+      - Export directory contains video and metadata files
+      - final_review.status was "pass" before proceeding
